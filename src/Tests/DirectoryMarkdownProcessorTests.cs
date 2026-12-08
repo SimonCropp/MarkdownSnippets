@@ -20,7 +20,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteExists()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteExists");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteExists.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -61,7 +61,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteExistsMdx()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteExistsMdx");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteExistsMdx.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -102,7 +102,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteNotExists()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteNotExists");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteNotExists.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -145,7 +145,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteUrlSnippet()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteUrlSnippet");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteUrlSnippet.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -162,7 +162,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteUrlInclude()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteUrlInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteUrlInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -203,7 +203,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task InPlaceOverwriteWithFileSnippetMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/InPlaceOverwriteWithFileSnippetMissing");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.InPlaceOverwriteWithFileSnippetMissing.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             convention: DocumentConvention.InPlaceOverwrite,
@@ -262,7 +262,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task FileSnippetMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/FileSnippetMissing");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.FileSnippetMissing.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -292,7 +292,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task UrlSnippetMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/UrlSnippetMissing");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.UrlSnippetMissing.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -322,7 +322,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task ValidationErrors()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/ValidationErrors");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.ValidationErrors.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -400,7 +400,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task UrlIncludeMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/UrlIncludeMissing");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.UrlIncludeMissing.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -428,7 +428,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task UrlSnippet()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/UrlSnippet");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.UrlSnippet.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -446,7 +446,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task BinaryFileSnippet()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/BinaryFileSnippet");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.BinaryFileSnippet.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -475,7 +475,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task FileSnippetWithWhiteSpace()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/FileSnippetWithWhiteSpace");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.FileSnippetWithWhiteSpace.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -492,7 +492,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task Mdx()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/Mdx");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.Mdx.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -509,7 +509,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task FileSnippet()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/FileSnippet");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.FileSnippet.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -531,7 +531,7 @@ public class DirectoryMarkdownProcessorTests
         // in a markdown file must still resolve to the whole-file contents — that lookup
         // goes through allFiles, which remains unfiltered.
         // Own copy of the FileSnippet fixture, so it does not race FileSnippet writing the same one.md
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/FileSnippetExplicitInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.FileSnippetExplicitInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -549,7 +549,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task FileSnippetWithHash()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/FileSnippetWithHash");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.FileSnippetWithHash.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -566,7 +566,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task MixedCaseInclude()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/MixedCaseInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.MixedCaseInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -589,7 +589,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task ExplicitFileInclude()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/ExplicitFileInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.ExplicitFileInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -621,7 +621,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task ExplicitFileIncludeWithMergedSnippet()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/ExplicitFileIncludeWithMergedSnippet");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.ExplicitFileIncludeWithMergedSnippet.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -656,7 +656,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task ExplicitFileIncludeWithSnippetAtEnd()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/ExplicitFileIncludeWithSnippetAtEnd");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.ExplicitFileIncludeWithSnippetAtEnd.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -689,7 +689,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task UrlInclude()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/UrlInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.UrlInclude.Path);
         var processor = new DirectoryMarkdownProcessor(root,
             writeHeader: false,
             newLine: "\r",
@@ -730,7 +730,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task Convention()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/Convention");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.Convention.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -757,7 +757,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public Task ConventionWithNestedDir()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/ConventionWithNestedDir");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.ConventionWithNestedDir.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -798,7 +798,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public void MustErrorByDefaultWhenIncludesAreMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/MissingInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.MissingInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -812,7 +812,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public void MustNotErrorForMissingIncludesIfConfigured()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/MissingInclude");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.MissingInclude.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -827,7 +827,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public void MustErrorByDefaultWhenSnippetsAreMissing()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/MissingSnippets");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.MissingSnippets.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,
@@ -841,7 +841,7 @@ public class DirectoryMarkdownProcessorTests
     [Test]
     public void MustNotErrorForMissingSnippetsIfConfigured()
     {
-        var root = Path.GetFullPath("DirectoryMarkdownProcessor/MissingSnippets");
+        var root = Path.GetFullPath(ProjectFiles.DirectoryMarkdownProcessor.MissingSnippets.Path);
         var processor = new DirectoryMarkdownProcessor(
             root,
             writeHeader: false,

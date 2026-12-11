@@ -18,6 +18,8 @@ snippet&#58; directory/FileToInclude.txt
 
 The path syntax uses forward slashes `/`.
 
+The file must be inside the git repository that contains the target directory. A path such as `../` may leave the target directory but not the repository, and a symbolic link that leads outside the repository is skipped. See [Security](/readme.md#security).
+
 
 ## Including urls
 

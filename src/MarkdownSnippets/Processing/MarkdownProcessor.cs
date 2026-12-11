@@ -28,6 +28,7 @@ public class MarkdownProcessor
     ];
 
     string targetDirectory;
+    RepositoryBoundary boundary;
     IReadOnlyList<string> allFiles;
 
     // Cache for ReadNonStartEndLines results, keyed by file path. A single MarkdownProcessor
@@ -61,6 +62,7 @@ public class MarkdownProcessor
         }
 
         this.targetDirectory = Path.GetFullPath(targetDirectory).Replace('\\', '/');
+        boundary = new(targetDirectory);
 
         this.allFiles = allFiles
             .Select(_ => _.Replace('\\', '/'))
@@ -97,7 +99,7 @@ public class MarkdownProcessor
             }
             bucket.Add(file);
         }
-        includeProcessor = new(convention, includes, snippets, targetDirectory, this.allFiles);
+        includeProcessor = new(convention, includes, snippets, targetDirectory, boundary, this.allFiles);
     }
 
     public string Apply(string input, string? file = null)
@@ -578,7 +580,7 @@ public class MarkdownProcessor
             }
         }
 
-        if (RelativeFile.Find(allFiles, targetDirectory, key, relativePath, linePath, out var path))
+        if (RelativeFile.Find(allFiles, boundary, targetDirectory, key, relativePath, linePath, out var path))
         {
             snippetsForKey = SnippetsForFile(key, path);
             return true;

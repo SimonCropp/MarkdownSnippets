@@ -5,6 +5,7 @@ class IncludeProcessor
     IReadOnlyDictionary<string, IReadOnlyList<Snippet>> snippets;
     IReadOnlyList<string> allFiles;
     string targetDirectory;
+    RepositoryBoundary boundary;
 
     // Cache of Include instances built from snippets. The Lines() split on Snippet.Value
     // (and the Include allocation itself) are wasted work when the same snippet is used as
@@ -16,10 +17,12 @@ class IncludeProcessor
         IReadOnlyList<Include> includes,
         IReadOnlyDictionary<string, IReadOnlyList<Snippet>> snippets,
         string targetDirectory,
+        RepositoryBoundary boundary,
         IReadOnlyList<string> allFiles)
     {
         targetDirectory = Path.GetFullPath(targetDirectory);
         this.targetDirectory = targetDirectory.Replace('\\', '/');
+        this.boundary = boundary;
         this.convention = convention;
         includesLookup = includes.ToDictionary(_ => _.Key);
         this.snippets = snippets;
@@ -123,7 +126,7 @@ class IncludeProcessor
             }
         }
 
-        if (RelativeFile.Find(allFiles, targetDirectory, includeKey, relativePath, line.Path, out var path))
+        if (RelativeFile.Find(allFiles, boundary, targetDirectory, includeKey, relativePath, line.Path, out var path))
         {
             include = Include.Build(includeKey, File.ReadAllLines(path), path);
             AddInclude(lines, line, used, index, include, false);

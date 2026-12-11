@@ -12,7 +12,8 @@ static class SnippetVerifier
         DocumentConvention convention,
         IReadOnlyList<Snippet>? snippets,
         IReadOnlyList<string>? snippetSourceFiles,
-        IReadOnlyList<Include>? includes)
+        IReadOnlyList<Include>? includes,
+        string targetDirectory = "c:/root")
     {
         includes ??= [];
         snippets ??= [];
@@ -25,16 +26,16 @@ static class SnippetVerifier
             snippetSourceFiles: snippetSourceFiles,
             tocLevel: 2,
             writeHeader: false,
-            targetDirectory: "c:/root",
+            targetDirectory: targetDirectory,
             validateContent: true,
             allFiles: new List<string>());
     }
 
     public record RenderResult(IReadOnlyList<MissingSnippet> MissingSnippets, IReadOnlyList<Snippet> UsedSnippets, string result);
 
-    public static RenderResult Render(DocumentConvention convention, string markdownContent, List<Snippet>? snippets, IReadOnlyList<string>? snippetSourceFiles, IReadOnlyList<Include>? includes)
+    public static RenderResult Render(DocumentConvention convention, string markdownContent, List<Snippet>? snippets, IReadOnlyList<string>? snippetSourceFiles, IReadOnlyList<Include>? includes, string targetDirectory = "c:/root")
     {
-        var markdownProcessor = BuildProcessor(convention, snippets, snippetSourceFiles, includes);
+        var markdownProcessor = BuildProcessor(convention, snippets, snippetSourceFiles, includes, targetDirectory);
         var stringBuilder = new StringBuilder();
         using var reader = new StringReader(markdownContent);
         // ReSharper disable once UseAwaitUsing

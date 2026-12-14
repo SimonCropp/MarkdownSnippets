@@ -878,7 +878,9 @@ public class MarkdownProcessorTests
         {
             file
         };
-        var output = SnippetVerifier.Render(DocumentConvention.SourceTransform, content, availableSnippets, snippetSourceFiles, null);
+        // The file is written to the current directory, so that must be the target directory:
+        // files outside the target directory's repository are not read.
+        var output = SnippetVerifier.Render(DocumentConvention.SourceTransform, content, availableSnippets, snippetSourceFiles, null, Environment.CurrentDirectory);
         await Verify(output);
 
         await Assert.That(output.result).DoesNotContain("\r\n");

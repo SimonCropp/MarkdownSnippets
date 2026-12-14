@@ -11,12 +11,12 @@
     List<string> mdFiles = [];
     List<string> allFiles = [];
     List<string> includeFiles = [];
+    RepositoryBoundary boundary = new(targetDirectory);
 
     public (List<string> snippetFiles, List<string> mdFiles, List<string> includeFiles, List<string> allFiles) FindFiles()
     {
         ProcessFiles(targetDirectory);
-        foreach (var subDirectory in Directory.EnumerateDirectories(targetDirectory)
-                     .Where(path => directoryIncludes(path)))
+        foreach (var subDirectory in EnumerateDirectories(targetDirectory))
         {
             FindFiles(subDirectory);
         }
@@ -32,12 +32,20 @@
     {
         ProcessFiles(directory);
 
-        foreach (var subDirectory in Directory.EnumerateDirectories(directory)
-                     .Where(path => directoryIncludes(path)))
+        foreach (var subDirectory in EnumerateDirectories(directory))
         {
             FindFiles(subDirectory);
         }
     }
+
+    // Links that lead outside the repository are skipped, so neither they nor anything under them
+    // can be read as a snippet, include, or markdown file.
+    IEnumerable<string> EnumerateDirectories(string directory) =>
+        new DirectoryInfo(directory)
+            .EnumerateDirectories()
+            .Where(boundary.ContainsEntry)
+            .Select(_ => Path.Combine(directory, _.Name))
+            .Where(_ => directoryIncludes(_));
 
     void ProcessFiles(string directory)
     {
@@ -97,8 +105,11 @@
     bool IncludeAsMarkdown(string file) =>
         markdownFileIncludes == null || markdownFileIncludes(file);
 
-    static IEnumerable<string> EnumerateFiles(string directory) =>
-        Directory.EnumerateFiles(directory)
+    IEnumerable<string> EnumerateFiles(string directory) =>
+        new DirectoryInfo(directory)
+            .EnumerateFiles()
+            .Where(boundary.ContainsEntry)
+            .Select(_ => Path.Combine(directory, _.Name))
             .Where(ShouldInclude);
 
     void ProcessMarkdown(string file)

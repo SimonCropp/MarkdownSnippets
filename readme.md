@@ -263,7 +263,7 @@ Will render:
 
 ### Including a full file
 
-If no snippet is found matching the defined name. The target directory will be searched for a file matching that name. For example:
+If no snippet is found matching the defined name. The target directory will be searched for a file matching that name. The file must be inside the git repository that contains the target directory (see [Security](#security)). For example:
 
 `snippet: license.txt`
 
@@ -503,6 +503,15 @@ Renders as:
 ```
 
 The value must be lowercase alphanumeric.
+
+
+## Security
+
+MarkdownSnippets trusts the markdown and source files it processes. A file used by `include:` or `snippet:` must be inside the git repository that contains the target directory (or inside the target directory when it is not in a repository), and a symbolic link that leads outside the repository is skipped. Links are followed on .NET 6 and later, which covers the dotnet tool and `dotnet build`; on .NET Framework, such as MSBuild in Visual Studio, only the path is checked.
+
+Within the repository any file can be used, and `include:` or `snippet:` can also name any URL the machine can reach. The content is written into the output. Do not run MarkdownSnippets over content from untrusted contributors where secrets or internal services are reachable, for example a pull request job that commits or publishes the generated docs.
+
+To report a vulnerability, see the [security policy](../../security/policy).
 
 
 ## More Documentation

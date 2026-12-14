@@ -20,6 +20,9 @@ public static class GitRepoDirectoryFinder
         throw new("Could not find git repository directory");
     }
 
+    internal static bool TryFindForDirectory(string directory, [NotNullWhen(true)] out string? path) =>
+        TryFind(directory, out path);
+
     static bool TryFind(string directory, [NotNullWhen(true)] out string? path)
     {
         if (TryFind(directory, ".git", out var targetDirectory))

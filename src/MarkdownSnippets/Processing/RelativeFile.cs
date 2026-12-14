@@ -1,6 +1,6 @@
 static class RelativeFile
 {
-    static bool InnerFind(IReadOnlyList<string> allFiles, string targetDirectory, string key, string? relativePath, string? linePath, out string path)
+    static bool InnerFind(IReadOnlyList<string> allFiles, RepositoryBoundary boundary, string targetDirectory, string key, string? relativePath, string? linePath, out string path)
     {
         if (!key.Contains('.'))
         {
@@ -8,8 +8,12 @@ static class RelativeFile
             return false;
         }
 
+        // The first existing file that was skipped for being outside the repository. Only reported
+        // when no file inside the repository matches the key.
+        string? outside = null;
+
         var relativeToRoot = Path.Combine(targetDirectory, key);
-        if (File.Exists(relativeToRoot))
+        if (IsUsable(relativeToRoot, boundary, ref outside))
         {
             path = relativeToRoot;
             return true;
@@ -19,7 +23,7 @@ static class RelativeFile
         if (documentDirectory != null)
         {
             var relativeToDocument = Path.Combine(targetDirectory, documentDirectory.Trim('/', '\\'), key);
-            if (File.Exists(relativeToDocument))
+            if (IsUsable(relativeToDocument, boundary, ref outside))
             {
                 path = relativeToDocument;
                 return true;
@@ -30,19 +34,21 @@ static class RelativeFile
         if (lineDirectory != null)
         {
             var relativeToLine = Path.Combine(lineDirectory, key);
-            if (File.Exists(relativeToLine))
+            if (IsUsable(relativeToLine, boundary, ref outside))
             {
                 path = relativeToLine;
                 return true;
             }
         }
 
-        if (File.Exists(key))
+        if (IsUsable(key, boundary, ref outside))
         {
             path = Path.GetFullPath(key);
             return true;
         }
 
+        // allFiles came from scanning the target directory, which already excluded links that lead
+        // outside the repository.
         var suffix = FileEx.PrependSlash(key);
         string? endWith = null;
         foreach (var file in allFiles)
@@ -59,19 +65,42 @@ static class RelativeFile
             return true;
         }
 
+        if (outside != null)
+        {
+            var source = linePath == null ? "" : $" Path: {linePath}.";
+            throw new SnippetException($"'{key}' resolves to '{outside}', which is outside the repository root '{boundary.Root}'. Files used by `include:` or `snippet:` must be within the repository.{source}");
+        }
+
         path = null!;
+        return false;
+    }
+
+    static bool IsUsable(string candidate, RepositoryBoundary boundary, ref string? outside)
+    {
+        if (!File.Exists(candidate))
+        {
+            return false;
+        }
+
+        if (boundary.Contains(candidate, out var resolved))
+        {
+            return true;
+        }
+
+        outside ??= resolved;
         return false;
     }
 
     public static bool Find(
         IReadOnlyList<string> allFiles,
+        RepositoryBoundary boundary,
         string targetDirectory,
         string key,
         string? relativePath,
         string? linePath,
         [NotNullWhen(true)] out string? path)
     {
-        if (!InnerFind(allFiles, targetDirectory, key, relativePath, linePath, out path))
+        if (!InnerFind(allFiles, boundary, targetDirectory, key, relativePath, linePath, out path))
         {
             return false;
         }

@@ -3,6 +3,7 @@
     [ModuleInitializer]
     public static void Initialize()
     {
+        VerifierSettings.AddExtraSettings(_ => _.OmitTrailingIndentSpace = true);
         Downloader.httpClient = new(new FakeHttpHandler());
         // Isolate from the machine wide cache, which may hold real downloads
         Downloader.cache = Path.Combine(Path.GetTempPath(), "MarkdownSnippetsTests", Guid.NewGuid().ToString("N"));
